@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF5E6">
+<meta name="description" content="Nossa história, nossas cartinhas e tudo que eu sinto por você.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Nossa história ♥">
+<meta property="og:description" content="Tem uma carta esperando por você. Abre com carinho.">
+<meta property="og:url" content="https://renan-ftz-cloud.github.io/nossa-historia/">
+<meta property="og:image" content="https://renan-ftz-cloud.github.io/nossa-historia/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<title>Nossa história ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terno, íntimo, uma carta longa escrita à mão.
+   IDEA: uma caixa de cartas de amor — envelopes com lacre de cera, papel pautado.
+   PICTURE: o envelope "Para minha galega" que abre; depois a linha do tempo como cartas presas num fio.
+   COLOUR/TYPE: paleta Candlelit Romance — creme #FFF5E6, pêssego #F8D4C0, rosa antigo #BD6B67, vinho suave #713C46; Cormorant Garamond + Caveat.
+   LAYOUT: uma coluna rolada, capa em tela cheia, seções que se revelam ao rolar. */
+:root{--fundo:#FFF5E6;--fundo2:#F8D4C0;--rosa:#E7A08F;--papel:#FFFCF8;--sombra:#F8D4C0;--dobra:#FCE6D8;--tinta:#4A2530;--lacre:#BD6B67;--lacre2:#8E4A4E;--ouro:#BD6B67;--claro:#5A2E38;--suave:rgba(113,60,70,.75);--vidro:rgba(255,255,255,.55);--borda:rgba(189,107,103,.28);color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:var(--fundo);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{min-height:100vh;color:var(--claro);font:18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:4px;border-radius:6px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M30 38s-9-5.5-11.5-11C17 23 19.5 18.5 24 18.5c2.6 0 4.3 1.4 6 3.5 1.7-2.1 3.4-3.5 6-3.5 4.5 0 7 4.5 5.5 8.5C39 32.5 30 38 30 38z' fill='%23E7A08F' fill-opacity='.13'/%3E%3Cpath d='M90 98s-6-3.7-7.7-7.3C81.3 88 83 85 86 85c1.7 0 2.9.9 4 2.3 1.1-1.4 2.3-2.3 4-2.3 3 0 4.7 3 3.7 5.7C96 94.3 90 98 90 98z' fill='%23BD6B67' fill-opacity='.1'/%3E%3C/svg%3E"),radial-gradient(60% 45% at 15% 10%,rgba(248,212,192,.9),transparent 70%),radial-gradient(55% 40% at 90% 35%,rgba(231,160,143,.35),transparent 70%),radial-gradient(70% 50% at 50% 100%,rgba(248,212,192,.8),transparent 70%),var(--fundo)}
+.mao{font-family:"Caveat","Segoe Script",cursive}
+.band{padding:clamp(48px,8vw,96px) max(5vw,18px);max-width:1040px;margin:0 auto}
+h2{font-weight:500;font-style:italic;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;text-align:center;color:var(--tinta);text-wrap:balance}
+.sub{font-family:"Caveat",cursive;font-size:clamp(1.25rem,4vw,1.55rem);color:var(--ouro);text-align:center;margin-top:.6rem}
+.lacre{border-radius:50%;background:radial-gradient(circle at 35% 30%,#DB8A84,var(--lacre) 55%,var(--lacre2));box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 -2px 4px rgba(0,0,0,.25);display:grid;place-items:center;color:#FFE3E3;line-height:1}
+.revela{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.revela.ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= CAPA ================= -->
+<style>
+#capa{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:1.5rem;text-align:center;background:radial-gradient(ellipse at 50% 40%,#FFE9DC 0%,transparent 60%),radial-gradient(80% 60% at 50% 100%,var(--fundo2),transparent 70%),var(--fundo);transition:opacity .7s ease}
+#capa.sai{opacity:0;pointer-events:none}
+.topo{font-style:italic;font-size:1.35rem;color:var(--ouro)}
+.env{position:relative;width:min(22rem,86vw);aspect-ratio:3/2;border:0;padding:0;background:none;transition:transform .3s ease}
+@media (hover:hover){.env:hover{transform:translateY(-4px) rotate(-1deg)}}
+.env .int{position:absolute;inset:0;background:var(--sombra);border-radius:5px;box-shadow:0 26px 44px -18px rgba(113,60,70,.45)}
+.env .cartinha{position:absolute;left:7%;right:7%;top:8%;bottom:6%;border-radius:3px;z-index:2;background:repeating-linear-gradient(to bottom,transparent 0 1.2rem,rgba(189,107,103,.18) 1.2rem calc(1.2rem + 1px)),#FFFFFF;transition:transform .7s cubic-bezier(.3,.8,.3,1) .35s}
+.env .frente{position:absolute;inset:0;border-radius:5px;background:var(--papel);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3}
+.env .para{position:absolute;left:0;right:0;bottom:9%;z-index:4;font-family:"Caveat",cursive;font-weight:700;font-size:clamp(1.7rem,8vw,2.4rem);color:var(--tinta);transform:rotate(-3deg)}
+.env .aba{position:absolute;top:0;left:0;right:0;height:56%;z-index:5;transform-origin:top;transition:transform .45s ease,z-index 0s linear .2s}
+.env .aba::before{content:"";position:absolute;inset:0;background:var(--dobra);border-radius:5px 5px 0 0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .aba .lacre{position:absolute;left:50%;top:100%;width:3.6rem;height:3.6rem;margin:-1.9rem 0 0 -1.8rem;font-size:1.5rem;animation:pulsar 2.4s ease-in-out infinite;transition:opacity .2s}
+@keyframes pulsar{50%{transform:scale(1.08)}}
+.env.abrindo .aba{transform:scaleY(-1);z-index:1}
+.env.abrindo .aba .lacre{opacity:0;animation:none}
+.env.abrindo .cartinha{transform:translateY(-55%)}
+.dica{font-family:"Caveat",cursive;font-size:1.3rem;color:var(--suave);animation:pisca 2.6s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.45}}
+</style>
+<section id="capa">
+  <p class="topo">uma carta chegou pra você</p>
+  <button class="env" id="envCapa" aria-label="Abrir a carta: Para minha galega">
+    <span class="int"></span><span class="cartinha"></span><span class="frente"></span>
+    <span class="para">Para minha galega</span>
+    <span class="aba"><span class="lacre" aria-hidden="true">♥</span></span>
+  </button>
+  <p class="dica">toque no envelope para abrir</p>
+</section>
+
+<!-- ================= ABERTURA ================= -->
+<style>
+.hero{min-height:88vh;min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.25rem 2rem;position:relative}
+.hero h1{font-weight:500;font-style:italic;font-size:clamp(3.2rem,13vw,6.4rem);line-height:1;color:var(--tinta);letter-spacing:-.01em}
+.hero .nomes{font-family:"Caveat",cursive;font-size:clamp(1.6rem,6vw,2.3rem);color:var(--ouro);margin-top:1rem}
+.hero p.lead{max-width:30ch;margin:1.4rem auto 0;font-style:italic;font-size:1.25rem;color:var(--suave)}
+.cont{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:2.4rem;width:min(30rem,100%)}
+.cont div{background:var(--vidro);border:1px solid var(--borda);box-shadow:0 10px 24px -16px rgba(113,60,70,.4);border-radius:10px;padding:.8rem .3rem}
+.cont b{display:block;font-size:clamp(1.6rem,6vw,2.3rem);font-weight:600;color:var(--lacre2);font-variant-numeric:tabular-nums;line-height:1.1}
+.cont span{font-size:.9rem;color:var(--suave)}
+.cont-leg{margin-top:.8rem;font-family:"Caveat",cursive;font-size:1.25rem;color:var(--suave)}
+.seta{position:absolute;bottom:1.2rem;font-family:"Caveat",cursive;font-size:1.2rem;color:var(--suave);text-decoration:none;animation:pisca 2.6s ease-in-out infinite}
+</style>
+<header class="hero">
+  <h1>Nossa história</h1>
+  <p class="nomes">Samira &amp; Renan</p>
+  <p class="lead">tudo começou com um e-mail que não abria e um gelato que eu ganhei</p>
+  <div class="cont" aria-live="off">
+    <div><b id="cD">0</b><span>dias</span></div>
+    <div><b id="cH">0</b><span>horas</span></div>
+    <div><b id="cM">0</b><span>minutos</span></div>
+    <div><b id="cS">0</b><span>segundos</span></div>
+  </div>
+  <p class="cont-leg">desde a sua primeira mensagem, 24/04/2026 às 11h50</p>
+  <a class="seta" href="#historia">role pra baixo ↓</a>
+</header>
+
+<!-- ================= LINHA DO TEMPO ================= -->
+<style>
+.linha{position:relative;margin-top:3rem;padding-left:2.4rem}
+.linha::before{content:"";position:absolute;left:.85rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--lacre),rgba(189,107,103,.12))}
+.marco{position:relative;margin-bottom:2.4rem}
+.marco .ponto{position:absolute;left:-2.4rem;top:1.1rem;width:1.75rem;height:1.75rem;font-size:.8rem}
+.papel{background:repeating-linear-gradient(to bottom,transparent 0 2.1rem,rgba(189,107,103,.13) 2.1rem calc(2.1rem + 1px)),var(--papel);color:var(--tinta);border-radius:4px;padding:1.4rem 1.4rem 1.3rem;box-shadow:0 24px 44px -24px rgba(113,60,70,.5)}
+.marco:nth-child(odd) .papel{transform:rotate(-.6deg)}
+.marco:nth-child(even) .papel{transform:rotate(.5deg)}
+.data{font-family:"Caveat",cursive;font-size:1.25rem;color:var(--lacre)}
+.marco h3{font-style:italic;font-weight:600;font-size:clamp(1.5rem,5vw,1.9rem);line-height:1.1;margin:.1rem 0 .5rem}
+.marco p{font-size:1.1rem;line-height:1.55}
+.chat{margin-top:1rem;display:flex;flex-direction:column;gap:.45rem}
+.bolha{max-width:85%;padding:.5rem .8rem;border-radius:14px;font-family:system-ui,sans-serif;font-size:.95rem;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.bolha.ok{opacity:1;transform:none}
+.bolha.ela{align-self:flex-start;background:#fff;border:1px solid var(--sombra);border-bottom-left-radius:4px}
+.bolha.eu{align-self:flex-end;background:#DCF8C6;border-bottom-right-radius:4px}
+.btn{margin-top:1rem;background:none;border:1px solid rgba(179,38,62,.4);border-radius:999px;padding:.55rem 1.1rem;min-height:44px;color:var(--lacre2);font-size:1rem}
+.btn:hover{background:rgba(179,38,62,.07)}
+.lugar{display:inline-block;margin-top:.7rem;font-family:"Caveat",cursive;font-size:1.15rem;color:#7A3A4B}
+</style>
+<section class="band" id="historia">
+  <h2 class="revela">Como tudo aconteceu</h2>
+  <p class="sub revela">cada carta é um pedaço da gente</p>
+  <div class="linha" id="linha"></div>
+</section>
+
+<!-- ================= TRILHA ================= -->
+<style>
+.faixas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem;margin-top:2.4rem}
+.faixa{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.2rem;border-radius:12px;background:var(--vidro);border:1px solid var(--borda);text-decoration:none;color:var(--claro);transition:background .2s}
+.faixa:hover{background:rgba(255,255,255,.8)}
+.disco{flex:none;width:3.6rem;height:3.6rem;border-radius:50%;background:radial-gradient(circle,var(--lacre) 0 22%,#1a0409 23% 26%,#2a0a12 27% 100%);box-shadow:inset 0 0 0 3px #3e1220;animation:gira 6s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.faixa b{display:block;font-size:1.35rem;font-style:italic;font-weight:600;color:var(--tinta)}
+.faixa span{font-size:1rem;color:var(--suave)}
+.faixa em{display:block;font-family:"Caveat",cursive;font-style:normal;font-size:1.1rem;color:var(--ouro)}
+</style>
+<section class="band" id="trilha">
+  <h2 class="revela">Nossa trilha sonora</h2>
+  <p class="sub revela">dá o play e lê o resto ouvindo</p>
+  <div class="faixas revela">
+    <a class="faixa" href="https://open.spotify.com/search/Foi%20assim%20Sotam" target="_blank" rel="noopener">
+      <span class="disco" aria-hidden="true"></span>
+      <span><b>Foi assim</b><span>Sotam</span><em>ouvir no Spotify ↗</em></span>
+    </a>
+    <a class="faixa" href="https://open.spotify.com/track/7yYsyXQa2JgbyL9fkEiUNt" target="_blank" rel="noopener">
+      <span class="disco" aria-hidden="true"></span>
+      <span><b>Amor de Que</b><span>Pabllo Vittar</span><em>ouvir no Spotify ↗</em></span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= CARTINHAS (QUANDO ESTIVER TRISTE + MOTIVOS) ================= -->
+<style>
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4rem 1.2rem;margin-top:2.6rem}
+@media (max-width:760px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mini{position:relative;width:100%;aspect-ratio:4/3;border:0;padding:0;border-radius:4px;background:var(--papel);box-shadow:0 14px 28px -12px rgba(113,60,70,.4);overflow:hidden;transition:transform .25s ease}
+.mini:nth-child(3n+1){transform:rotate(-1.5deg)}.mini:nth-child(3n+2){transform:rotate(1.2deg)}
+@media (hover:hover){.mini:hover{transform:translateY(-4px) rotate(0)}}
+.mini::before{content:"";position:absolute;top:0;left:0;right:0;height:58%;background:var(--sombra);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .35s}
+.mini::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,rgba(58,10,24,.07) 50%,transparent 50.5%),linear-gradient(to top left,transparent 49.5%,rgba(58,10,24,.07) 50%,transparent 50.5%)}
+.mini .lacre{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:clamp(2.5rem,9vw,3.2rem);height:clamp(2.5rem,9vw,3.2rem);z-index:2;font-family:"Caveat",cursive;font-weight:700;font-size:clamp(1.2rem,4.5vw,1.6rem)}
+.mini.lida::before{transform:scaleY(-1);opacity:.9}
+.mini.lida .lacre{background:radial-gradient(circle at 35% 30%,#f6dca8,#D4A865 55%,#9a7238)}
+.rot{display:block;text-align:center;margin-top:.45rem;font-family:"Caveat",cursive;font-size:1.15rem;color:var(--suave);line-height:1.15}
+.prog{text-align:center;margin-top:1.4rem;font-family:"Caveat",cursive;font-size:1.3rem;color:var(--ouro)}
+.item{display:flex;flex-direction:column}
+</style>
+<section class="band" id="triste">
+  <h2 class="revela">Quando estiver triste</h2>
+  <p class="sub revela">escolhe um envelope, lê devagar e lembra o quanto você é amada</p>
+  <div class="grade" id="gTriste"></div>
+  <p class="prog" id="pTriste"></p>
+</section>
+
+<section class="band" id="motivos">
+  <h2 class="revela">Motivos que te amo</h2>
+  <p class="sub revela">tem uma cartinha em cada envelope, abre com carinho</p>
+  <div class="grade" id="gMotivos"></div>
+  <p class="prog" id="pMotivos"></p>
+</section>
+
+<!-- ================= DEDICAÇÃO ================= -->
+<style>
+#dedicatoria{text-align:center}
+.final{max-width:34rem;margin:2.6rem auto 0;text-align:left;padding:2.4rem 1.8rem 2rem}
+.final .linha-d{font-family:"Caveat",cursive;font-size:clamp(1.55rem,5.5vw,1.9rem);line-height:2.1rem;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.final .linha-d.ok{opacity:1;transform:none}
+.final .grande{font-size:clamp(1.9rem,7vw,2.4rem);color:var(--lacre);font-weight:700}
+.final .ass{text-align:right;margin-top:1.4rem;color:#7A3A4B}
+#abrirDed{margin-top:2rem;background:var(--lacre);border:0;color:#FFE3E3;border-radius:999px;padding:.8rem 1.6rem;min-height:48px;font-size:1.15rem;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+#abrirDed:hover{background:var(--lacre2)}
+.fim{text-align:center;padding:3rem 1rem 4rem;font-style:italic;color:var(--suave)}
+</style>
+<section class="band" id="dedicatoria">
+  <h2 class="revela">Para você, Samira</h2>
+  <p class="sub revela">guardei o mais importante para o final</p>
+  <button id="abrirDed">abrir minha dedicatória ♥</button>
+  <article class="papel final" id="ded" hidden>
+    <p class="linha-d" style="color:var(--lacre)">Minha galega,</p>
+    <p class="linha-d grande">Eu te amo mais que tudo.</p>
+    <p class="linha-d">Você é o amor da minha vida.</p>
+    <p class="linha-d">Você é o motivo da minha alegria diária.</p>
+    <p class="linha-d">Estar com você me faz bem.</p>
+    <p class="linha-d">Me sinto feliz com você.</p>
+    <p class="linha-d">Quando você chegou, eu deixei de ser só.</p>
+    <p class="linha-d ass">com todo o meu amor,<br>seu Pretinho</p>
+  </article>
+</section>
+<p class="fim">feito por mim, com todo o meu amor ♥</p>
+
+<!-- ================= CARTA ABERTA (MODAL) ================= -->
+<style>
+.veu{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px));background:rgba(74,37,48,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+.veu.aberto{opacity:1;pointer-events:auto}
+.carta{position:relative;width:min(32rem,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:2.8rem 1.8rem 1.8rem;transform:translateY(40px) rotate(-1.5deg) scale(.95);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.veu.aberto .carta{transform:none}
+.carta h4{font-style:italic;font-weight:600;font-size:1.15rem;color:var(--lacre);margin-bottom:.4rem}
+.carta .txt{font-family:"Caveat",cursive;font-size:clamp(1.5rem,5.4vw,1.8rem);line-height:2.1rem}
+.carta .ass{font-family:"Caveat",cursive;font-size:1.4rem;text-align:right;margin-top:1rem;color:var(--lacre)}
+.fechar{position:absolute;top:.5rem;right:.5rem;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:1.8rem;color:var(--tinta)}
+.fechar:hover{background:rgba(179,38,62,.1)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;color:#7A3A4B;font-size:1rem}
+.nav button{background:none;border:1px solid #E2BCC2;border-radius:999px;padding:.4rem 1rem;min-height:44px;color:var(--lacre2)}
+.nav button:disabled{opacity:.35;cursor:default}
+.coracao{position:fixed;pointer-events:none;z-index:70;color:#e0566e;animation:sobe 1.7s ease-out forwards}
+@keyframes sobe{to{transform:translate(var(--dx),-160px) scale(.6);opacity:0}}
+</style>
+<div class="veu" id="veu" role="dialog" aria-modal="true" aria-labelledby="cTit">
+  <article class="papel carta">
+    <button class="fechar" id="fechar" aria-label="Fechar carta">×</button>
+    <h4 id="cTit"></h4>
+    <p class="txt" id="cTxt"></p>
+    <p class="ass" id="cAss"></p>
+    <div class="nav"><button id="ant">anterior</button><span id="cNum"></span><button id="prox">próxima</button></div>
+  </article>
+</div>
+
+<script>
+{
+/* ======================= NOSSA HISTÓRIA ======================= */
+const marcos = [
+  {data:"24/04/2026 · 11h50", titulo:"A primeira mensagem", texto:"Você me mandou uma mensagem pedindo ajuda com o acesso do seu e-mail. Eu brinquei que, se desse certo, queria um gelato de graça. Deu certo. E eu ganhei bem mais que um gelato.", chat:true},
+  {data:"28/04/2026 · por volta das 16h", titulo:"A primeira vez que te vi", texto:"Em Itaquera, fui na retaguarda da loja te ajudar a guardar as caixas de gelato. Você me contou que é de Minas Gerais; eu, de São Paulo, com família em Pernambuco. A gente começou a conversar e nunca mais parou.", lugar:"Itaquera · São Paulo"},
+  {data:"01/05/2026", titulo:"O feriado inteiro", texto:"Passamos o feriado conversando, como se a gente já se conhecesse há anos."},
+  {data:"02/05/2026", titulo:"Paraibuna", texto:"Meu chip não pegava lá, então pedi pro meu tio rotear a internet do celular dele só pra eu poder falar com você. Foram horas e horas de conversa. Foi ali que eu notei o quão bem eu me sentia falando com você.", lugar:"Paraibuna · SP"},
+  {data:"desde o começo", titulo:"Confiança", texto:"Você me contou seus segredos, eu te contei o meu maior medo. Coloquei toda a minha confiança em você, e você colocou a sua em mim. Foi assim que a gente cresceu."},
+  {data:"um dia de boliche", titulo:"Conhecendo a sua família", texto:"No aniversário de uma amiga sua, jogamos boliche. Joguei com o seu pai, conversei com a sua mãe e vi o seu sorriso o tempo todo. Você é simplesmente perfeita."},
+  {data:"Tatuapé", titulo:"Só nós dois", texto:"No Airbnb do Tatuapé ficou claro de novo: nossa conexão, nossa afinidade, nossa intimidade. Sentir o seu cheiro, o seu toque, sentir você. Não existe coisa melhor.", lugar:"Tatuapé · São Paulo"},
+  {data:"sempre", titulo:"Mesmo nas tempestades", texto:"Tivemos brigas, discussões e até alguns términos. E mesmo assim a gente sempre volta um pro outro. Porque é você. Sempre foi."}
+];
+const chat = [
+  ["ela","Olá, bom dia, tudo bem? Sou a Samira. Consegue me ajudar com o acesso do meu e-mail?"],
+  ["eu","Consigo sim! Mas se der certo eu quero um gelato de graça 😄"],
+  ["ela","Foi! Deu certo 🙌"],
+  ["eu","Então ganhei um gelato 🍨"]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("linha").innerHTML = marcos.map((m,i) => `
+  <div class="marco revela">
+    <span class="ponto lacre" aria-hidden="true">♥</span>
+    <div class="papel">
+      <p class="data">${esc(m.data)}</p>
+      <h3>${esc(m.titulo)}</h3>
+      <p>${esc(m.texto)}</p>
+      ${m.lugar ? `<span class="lugar">📍 ${esc(m.lugar)}</span>` : ""}
+      ${m.chat ? `<div class="chat" id="chat"></div><button class="btn" id="verChat">ver como foi a conversa</button>` : ""}
+    </div>
+  </div>`).join("");
+
+const verChat = document.getElementById("verChat");
+verChat.addEventListener("click", () => {
+  const box = document.getElementById("chat");
+  box.innerHTML = chat.map(([q,t]) => `<p class="bolha ${q}">${esc(t)}</p>`).join("");
+  verChat.hidden = true;
+  [...box.children].forEach((b,k) => setTimeout(() => b.classList.add("ok"), 300 + k*900));
+});
+
+/* ======================= CONTADOR ======================= */
+const inicio = new Date("2026-04-24T11:50:00-03:00").getTime();
+const cD = document.getElementById("cD"), cH = document.getElementById("cH"), cM = document.getElementById("cM"), cS = document.getElementById("cS");
+function contar(){
+  let s = Math.max(0, Math.floor((Date.now() - inicio)/1000));
+  cD.textContent = Math.floor(s/86400); s %= 86400;
+  cH.textContent = Math.floor(s/3600); s %= 3600;
+  cM.textContent = Math.floor(s/60);
+  cS.textContent = s % 60;
+}
+contar(); setInterval(contar, 1000);
+
+/* ======================= CARTINHAS ======================= */
+const tristes = [
+  {nome:"abra pra sorrir", texto:"Agradeço a Deus todo dia pelo privilégio de dividir a vida contigo. Você é uma mulher sensacional."},
+  {nome:"meu porto", texto:"Seu sorriso é meu porto, você é minha âncora. Eu amo amar você!"},
+  {nome:"quando me apaixonei", texto:"Quando notei que estava apaixonado por você, fiquei feliz, pois meu coração soube escolher uma mulher fantástica para se apaixonar."},
+  {nome:"como Cristo amou", texto:"Na Bíblia fala que o homem tem que amar sua mulher assim como Jesus amou a igreja, e é por você que me apaixono mais a cada dia. Você é a pessoa mais importante pra mim neste mundo."},
+  {nome:"28/04, Itaquera", texto:"Dizem geralmente que a pessoa que está destinada a ser o amor das nossas vidas, encontramos da forma mais inusitada e sem estarmos esperando. E quem diria que no dia 28/04/2026 eu estaria ali em Itaquera, encontrando a dona do meu coração."},
+  {nome:"o que é o amor", texto:"Antigamente eu não sabia o significado de amor, mas o amor puro, genuíno, o amor que você vibra ao sentir. E hoje, quando me pergunto sobre o amor, meu primeiro pensamento é você. Penso no que sinto por você e consigo expressar o que é o amor."},
+  {nome:"Eclesiastes 4:12", texto:"Eclesiastes 4:12 fala sobre nós como casal, estarmos conectados a Deus, e quero que nossa relação seja assim: nós dois seguindo a Deus juntos."},
+  {nome:"02/05, Paraibuna", texto:"No dia 02/05, quando estava em Paraibuna, notei uma coisa: o quão bem eu me sentia quando falava com você. Sua voz me traz paz, seu sorriso me traz alegria, seu toque me traz calor, e você me traz calmaria."},
+  {nome:"pra todo mundo ouvir", texto:"Grito ao mundo, e para todo o mundo, que sou completamente apaixonado por você. E todos que eu amo, mesmo sem ter te visto pessoalmente, sabem quem é você: A MULHER QUE EU AMO!"},
+  {nome:"curando traumas", texto:"Uma vez ouvi de você que estava curando traumas que não foram causados por mim. Essa foi uma das frases mais lindas que já escutei; o sentimento de alegria e gratidão por escutar aquilo me tomou e fiquei tão feliz."},
+  {nome:"abrir mão", texto:"Quando mais novo, pensava que era loucura parar de fazer algumas coisas e de ter certos hábitos por conta de outro alguém. Até amadurecer e conhecer você: percebi que abrir mão de certas coisas para ter a pessoa que amamos do lado é a melhor coisa do mundo."},
+  {nome:"seu porto seguro", texto:"Sei o quanto você é pensativa e sei que muitas vezes meu jeito pode acabar te estressando, mas sei também que nunca irei te deixar sozinha. Afinal, prometi ser seu porto seguro!"}
+];
+const motivos = ["Porque o seu sorriso é meu porto seguro.","Porque você é alguém que me traz paz até nos momentos mais caóticos.","Porque do seu lado eu me sinto em casa, em qualquer lugar. Você é meu porto seguro.","Amo ouvir sua risada, aquela que quando você ri até falta ar.","Seu colo é meu porto seguro.","Você significa pra mim tudo que há de melhor nessa vida.","Porque até o silêncio com você é bom.","Porque eu escolheria você de novo, de novo e de novo, todos os dias.","Sua boca.","Seus olhos.","Seu jeito carinhoso.","Seu jeito mandona.","Sua forma de amar.","Nossa família.","Por você ser você.","Por estar sempre comigo.","Por me apoiar.","Por me deixar cuidar de você.","Por me fazer enxergar que o mundo tem cor.","Por me fazer sonhar em ser pai novamente.","Por não desistir de nós.","Por estar aqui.","Eu te amo pela história que temos e pela que vamos construir.","Te amo tanto que não cabe em um HTML."];
+
+const conjuntos = {
+  triste: {itens: tristes.map(c => ({titulo:"Meu amor,", texto:c.texto, rot:c.nome})), ass:"com amor, seu Pretinho", grade:"gTriste", prog:"pTriste", chave:"ns-tristes",
+    msg: n => n===0 ? "12 cartinhas esperando por você" : n===12 ? "você abriu todas, e eu escreveria mil mais" : n+" de 12 abertas"},
+  motivos: {itens: motivos.map((t,i) => ({titulo:"Motivo nº "+(i+1), texto:t, num:i+1})), ass:"EU TE AMO GALEGA ♥", grade:"gMotivos", prog:"pMotivos", chave:"ns-motivos",
+    msg: n => n===0 ? "24 motivos (e a lista não acaba aqui)" : n===24 ? "você leu todos… mas a lista de verdade não tem fim ♥" : n+" de 24 abertos"}
+};
+const lidas = {};
+for (const [k,c] of Object.entries(conjuntos)){
+  try { lidas[k] = new Set(JSON.parse(localStorage.getItem(c.chave) || "[]")); } catch(e){ lidas[k] = new Set(); }
+  const g = document.getElementById(c.grade);
+  g.innerHTML = c.itens.map((it,i) => `<div class="item revela"><button class="mini${lidas[k].has(i)?" lida":""}" data-c="${k}" data-i="${i}" aria-label="Abrir: ${esc(it.rot||it.titulo)}"><span class="lacre" aria-hidden="true">${it.num||"♥"}</span></button>${it.rot?`<span class="rot">${esc(it.rot)}</span>`:""}</div>`).join("");
+  atualizar(k);
+}
+function atualizar(k){ const c = conjuntos[k]; document.getElementById(c.prog).textContent = c.msg(lidas[k].size); }
+
+const veu = document.getElementById("veu");
+let atualC = "triste", atualI = 0, ultimoFoco = null;
+function render(){
+  const c = conjuntos[atualC], it = c.itens[atualI];
+  document.getElementById("cTit").textContent = it.titulo;
+  document.getElementById("cTxt").textContent = it.texto;
+  document.getElementById("cAss").textContent = c.ass;
+  document.getElementById("cNum").textContent = (atualI+1) + " / " + c.itens.length;
+  document.getElementById("ant").disabled = atualI === 0;
+  document.getElementById("prox").disabled = atualI === c.itens.length - 1;
+  veu.querySelector(".carta").scrollTop = 0;
+  lidas[atualC].add(atualI);
+  try { localStorage.setItem(c.chave, JSON.stringify([...lidas[atualC]])); } catch(e){}
+  document.querySelector(`.mini[data-c="${atualC}"][data-i="${atualI}"]`).classList.add("lida");
+  atualizar(atualC);
+}
+function coracoes(x, y, n){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let k = 0; k < n; k++){
+    const s = document.createElement("span");
+    s.className = "coracao"; s.textContent = "♥";
+    s.style.left = (x - 9) + "px"; s.style.top = (y - 9) + "px";
+    s.style.setProperty("--dx", (Math.random()*140 - 70) + "px");
+    s.style.animationDelay = (k*55) + "ms";
+    s.style.fontSize = (12 + Math.random()*16) + "px";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 2200);
+  }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".mini");
+  if (!b) return;
+  ultimoFoco = b; atualC = b.dataset.c; atualI = +b.dataset.i; render();
+  const r = b.getBoundingClientRect(); coracoes(r.left + r.width/2, r.top + r.height*.6, 9);
+  veu.classList.add("aberto"); document.getElementById("fechar").focus();
+});
+function fechar(){ veu.classList.remove("aberto"); if (ultimoFoco) ultimoFoco.focus(); }
+document.getElementById("fechar").addEventListener("click", fechar);
+veu.addEventListener("click", e => { if (e.target === veu) fechar(); });
+document.getElementById("ant").addEventListener("click", () => { if (atualI > 0){ atualI--; render(); } });
+document.getElementById("prox").addEventListener("click", () => { if (atualI < conjuntos[atualC].itens.length - 1){ atualI++; render(); } });
+document.addEventListener("keydown", e => {
+  if (!veu.classList.contains("aberto")) return;
+  if (e.key === "Escape") fechar();
+  if (e.key === "ArrowRight") document.getElementById("prox").click();
+  if (e.key === "ArrowLeft") document.getElementById("ant").click();
+});
+
+/* ======================= CAPA ======================= */
+const capa = document.getElementById("capa"), envCapa = document.getElementById("envCapa");
+document.body.style.overflow = "hidden";
+envCapa.addEventListener("click", () => {
+  envCapa.classList.add("abrindo");
+  const r = envCapa.getBoundingClientRect(); coracoes(r.left + r.width/2, r.top + r.height/3, 14);
+  setTimeout(() => { capa.classList.add("sai"); document.body.style.overflow = ""; }, 1300);
+  setTimeout(() => { capa.hidden = true; }, 2100);
+});
+
+/* ======================= DEDICATÓRIA ======================= */
+const abrirDed = document.getElementById("abrirDed"), ded = document.getElementById("ded");
+abrirDed.addEventListener("click", () => {
+  abrirDed.hidden = true; ded.hidden = false;
+  const r = ded.getBoundingClientRect(); coracoes(r.left + r.width/2, Math.min(r.top + 60, innerHeight - 40), 18);
+  [...ded.children].forEach((p,k) => setTimeout(() => p.classList.add("ok"), 250 + k*850));
+});
+
+/* ======================= REVELAR AO ROLAR ======================= */
+const obs = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("ok"); obs.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll(".revela").forEach(el => obs.observe(el));
+}
+</script>
+</body>
+</html>
